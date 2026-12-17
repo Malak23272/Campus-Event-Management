@@ -1,41 +1,47 @@
 package observer;
 
 import java.time.LocalDateTime;
+import java.time.chrono.ChronoLocalDate;
 
 public class EventNotification {
-    private NotificationType type;
-    private int eventId;
-    private Integer participantId;
-    private int seatsLeft;
-    private String message;
-    private LocalDateTime timestamp;
+    private final NotificationType type;
+    private final int eventId;
+    private final Integer participantId;
+    private final int seatsLeft;
+    private final String message;
+    private final LocalDateTime timestamp;
 
     public EventNotification(NotificationType type, int eventId, Integer participantId,
                              int seatsLeft, String msg) {
-        throw new UnsupportedOperationException("TODO");
+        this.type = type;
+        this.eventId = eventId;
+        this.participantId = participantId;
+        this.seatsLeft = seatsLeft;
+        message = msg;
+        timestamp = LocalDateTime.now();
     }
 
     public NotificationType getType() {
-        throw new UnsupportedOperationException("TODO");
+        return type;
     }
 
     public int getEventId() {
-        throw new UnsupportedOperationException("TODO");
+        return eventId;
     }
 
     public Integer getParticipantId() {
-        throw new UnsupportedOperationException("TODO");
+        return participantId;
     }
 
     public int getSeatsLeft() {
-        throw new UnsupportedOperationException("TODO");
+        return seatsLeft;
     }
 
     public String getMessage() {
-        throw new UnsupportedOperationException("TODO");
+        return message;
     }
 
     public LocalDateTime getTimestamp() {
-        throw new UnsupportedOperationException("TODO");
+        return timestamp;
     }
 }

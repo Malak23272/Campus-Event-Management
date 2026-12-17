@@ -1,19 +1,31 @@
 package observer;
 
+import java.util.ArrayList;
 import java.util.List;
 
-public class EventPublisher {
-    private List<EventObserver> observers;
+public class EventPublisher { //subject
+    private final List<EventObserver> observers;
+
+    public EventPublisher(){
+        observers = new ArrayList<>();
+    }
+
 
     public void subscribe(EventObserver o) {
-        throw new UnsupportedOperationException("TODO");
+        if(!observers.contains(o)){
+            observers.add(o);
+        }
     }
 
     public void unsubscribe(EventObserver o) {
-        throw new UnsupportedOperationException("TODO");
+        if(observers.contains(o)){
+            observers.remove(o);
+        }
     }
 
     public void publish(EventNotification n) {
-        throw new UnsupportedOperationException("TODO");
+        for(EventObserver o : observers){
+            o.update(n);
+        }
     }
 }
