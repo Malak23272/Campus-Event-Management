@@ -1,6 +1,7 @@
 package command;
 
 import facade.EventManagementFacade;
+import java.util.Objects;
 import policy.RegistrationPolicy;
 
 public class ChangePolicyCommand implements Command {
@@ -10,21 +11,26 @@ public class ChangePolicyCommand implements Command {
     private RegistrationPolicy previousPolicy;
 
     public ChangePolicyCommand(EventManagementFacade r, int eventId, RegistrationPolicy newPolicy) {
-        throw new UnsupportedOperationException("TODO");
+        this.receiver = Objects.requireNonNull(r, "Receiver facade cannot be null.");
+        this.eventId = eventId;
+        this.newPolicy = Objects.requireNonNull(newPolicy, "New policy cannot be null.");
     }
 
     @Override
     public void execute() {
-        throw new UnsupportedOperationException("TODO");
+        this.previousPolicy = receiver.changePolicy(eventId, newPolicy);
     }
 
     @Override
     public void undo() {
-        throw new UnsupportedOperationException("TODO");
+        if (previousPolicy == null) {
+            throw new IllegalStateException("Cannot undo ChangePolicyCommand: no previous policy recorded.");
+        }
+        receiver.changePolicy(eventId, previousPolicy);
     }
 
     @Override
     public String description() {
-        throw new UnsupportedOperationException("TODO");
+        return "Change policy for event " + eventId + " to " + newPolicy.getName();
     }
 }

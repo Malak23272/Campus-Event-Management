@@ -1,32 +1,50 @@
 package command;
 
+import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Deque;
 import java.util.List;
+import java.util.Objects;
 
 public class CommandInvoker {
     private Deque<Command> history;
 
+    public CommandInvoker() {
+        this.history = new ArrayDeque<>();
+    }
+
     public void execute(Command c) {
-        throw new UnsupportedOperationException("TODO");
+        Objects.requireNonNull(c, "Command cannot be null.");
+        c.execute();
+        history.push(c);
     }
 
     public void undoLast() {
-        throw new UnsupportedOperationException("TODO");
+        if (history.isEmpty()) {
+            throw new IllegalStateException("No commands to undo.");
+        }
+        Command last = history.peek();
+        last.undo();
+        history.pop();
     }
 
     public List<String> getHistory() {
-        throw new UnsupportedOperationException("TODO");
+        List<String> descriptions = new ArrayList<>(history.size());
+        for (Command cmd : history) {
+            descriptions.add(cmd.description());
+        }
+        return descriptions;
     }
 
     public void clearHistory() {
-        throw new UnsupportedOperationException("TODO");
+        history.clear();
     }
 
     public boolean isEmpty() {
-        throw new UnsupportedOperationException("TODO");
+        return history.isEmpty();
     }
 
     public int size() {
-        throw new UnsupportedOperationException("TODO");
+        return history.size();
     }
 }

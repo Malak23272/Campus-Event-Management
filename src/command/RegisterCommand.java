@@ -1,6 +1,7 @@
 package command;
 
 import facade.EventManagementFacade;
+import java.util.Objects;
 
 public class RegisterCommand implements Command {
     private EventManagementFacade receiver;
@@ -8,21 +9,23 @@ public class RegisterCommand implements Command {
     private int eventId;
 
     public RegisterCommand(EventManagementFacade r, int participantId, int eventId) {
-        throw new UnsupportedOperationException("TODO");
+        this.receiver = Objects.requireNonNull(r, "Receiver facade cannot be null.");
+        this.participantId = participantId;
+        this.eventId = eventId;
     }
 
     @Override
     public void execute() {
-        throw new UnsupportedOperationException("TODO");
+        receiver.registerParticipant(participantId, eventId);
     }
 
     @Override
     public void undo() {
-        throw new UnsupportedOperationException("TODO");
+        receiver.cancelRegistration(participantId, eventId);
     }
 
     @Override
     public String description() {
-        throw new UnsupportedOperationException("TODO");
+        return "Register participant " + participantId + " for event " + eventId;
     }
 }
