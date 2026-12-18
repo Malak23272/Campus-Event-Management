@@ -1,5 +1,6 @@
 package model;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public abstract class Participant {
@@ -8,24 +9,27 @@ public abstract class Participant {
     private List<String> notifications;
 
     public Participant(int id, String name) {
-        throw new UnsupportedOperationException("TODO");
+        this.id = id;
+        this.name = name;
+        this.notifications = new ArrayList<>();
     }
 
     public int getId() {
-        throw new UnsupportedOperationException("TODO");
+        return id;
     }
 
     public String getName() {
-        throw new UnsupportedOperationException("TODO");
+        return name;
     }
 
     public abstract ParticipantRole getRole();
 
     public void addNotification(String msg) {
-        throw new UnsupportedOperationException("TODO");
+        notifications.add(msg);
     }
 
     public List<String> getNotifications() {
-        throw new UnsupportedOperationException("TODO");
+        return notifications;
     }
+
 }

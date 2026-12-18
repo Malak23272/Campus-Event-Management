@@ -4,25 +4,26 @@ import java.util.List;
 import model.CampusEvent;
 import model.Participant;
 import model.Registration;
+import model.ParticipantRole;
 
 public class StudentOnlyPolicy implements RegistrationPolicy {
     @Override
     public boolean canRegister(Participant p, CampusEvent e) {
-        throw new UnsupportedOperationException("TODO");
+        return p.getRole() == ParticipantRole.STUDENT;
     }
 
     @Override
     public boolean allowsWaitlist() {
-        throw new UnsupportedOperationException("TODO");
+        return false;
     }
 
     @Override
     public Registration selectNext(List<Registration> waitlist) {
-        throw new UnsupportedOperationException("TODO");
+        return null; //no waitlist allowed
     }
 
     @Override
     public String getName() {
-        throw new UnsupportedOperationException("TODO");
+        return "Student Only Policy";
     }
 }

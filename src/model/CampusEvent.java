@@ -1,10 +1,15 @@
 package model;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+
+import observer.EventNotification;
 import observer.EventPublisher;
 import observer.NotificationType;
 import policy.RegistrationPolicy;
+import state.DraftState;
 import state.EventState;
 
 public class CampusEvent {
@@ -20,98 +25,131 @@ public class CampusEvent {
 
     public CampusEvent(int id, String title, LocalDate date, int cap,
                        RegistrationPolicy policy, EventPublisher pub) {
-        throw new UnsupportedOperationException("TODO");
+        this.id = id;
+        this.title = title;
+        this.date = date;
+        this.capacity = capacity;
+        this.policy = policy;
+        this.state = new DraftState();
+        this.registrations = new ArrayList<>();
+        this.waitlist = new ArrayList<>();
     }
 
-    public void register(Participant p) {
-        throw new UnsupportedOperationException("TODO");
+   public void register(Participant p) {
+        state.register(this, p);
     }
 
     public void cancelRegistration(Participant p) {
-        throw new UnsupportedOperationException("TODO");
+        state.cancelRegistration(this, p);
     }
 
     public void open() {
-        throw new UnsupportedOperationException("TODO");
+        state.open(this);
     }
 
     public void close() {
-        throw new UnsupportedOperationException("TODO");
+        state.close(this);
     }
 
     public void cancel() {
-        throw new UnsupportedOperationException("TODO");
+        state.cancel(this);
     }
 
     public void changePolicy(RegistrationPolicy policy) {
-        throw new UnsupportedOperationException("TODO");
+        state.changePolicy(this, policy);
     }
 
     public int getAvailableSeats() {
-        throw new UnsupportedOperationException("TODO");
+        return capacity - registrations.size();
     }
 
     public String getStatus() {
-        throw new UnsupportedOperationException("TODO");
+        return state.getName();
     }
 
     public int getId() {
-        throw new UnsupportedOperationException("TODO");
+        return id;
     }
 
     public String getTitle() {
-        throw new UnsupportedOperationException("TODO");
+        return title;
     }
 
     public LocalDate getDate() {
-        throw new UnsupportedOperationException("TODO");
+        return date;
     }
 
     public int getCapacity() {
-        throw new UnsupportedOperationException("TODO");
+        return capacity;
     }
 
     public boolean isRegistered(Participant p) {
-        throw new UnsupportedOperationException("TODO");
+        for (Registration r : registrations) {
+            if (r.getParticipant().getId() == p.getId()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public boolean isWaitlisted(Participant p) {
-        throw new UnsupportedOperationException("TODO");
+       for (Registration r : waitlist) {
+            if (r.getParticipant().getId() == p.getId()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public RegistrationPolicy getPolicy() {
-        throw new UnsupportedOperationException("TODO");
+        return policy;
     }
 
     public void setState(EventState s) {
-        throw new UnsupportedOperationException("TODO");
+        this.state = state;
     }
 
     public void applyPolicy(RegistrationPolicy p) {
-        throw new UnsupportedOperationException("TODO");
+        this.policy = policy;
     }
 
     public void addRegistration(Participant p) {
-        throw new UnsupportedOperationException("TODO");
+        registrations.add(new Registration(p));
     }
 
     public boolean removeRegistration(Participant p) {
-        throw new UnsupportedOperationException("TODO");
+        for (int i = 0; i < registrations.size(); i++) {
+            if (registrations.get(i).getParticipant().getId() == p.getId()) {
+                registrations.remove(i);
+                return true;
+            }
+        }
+        return false;
     }
 
     public void addToWaitlist(Participant p) {
-        throw new UnsupportedOperationException("TODO");
+        waitlist.add(new Registration(p));
     }
 
     public void removeFromWaitlist(Registration r) {
-        throw new UnsupportedOperationException("TODO");
+        waitlist.remove(r);
     }
 
     public List<Registration> getWaitlist() {
-        throw new UnsupportedOperationException("TODO");
+        return Collections.unmodifiableList(waitlist);
     }
 
     public void publish(NotificationType type, Participant p, String msg) {
-        throw new UnsupportedOperationException("TODO");
+        if (publisher != null) {
+        Integer participantId = (p != null) ? p.getId() : null;
+        EventNotification notification = new EventNotification(
+            type,
+            this.id,
+            participantId,
+            this.getAvailableSeats(),
+            msg
+        );
+        publisher.publish(notification);
+    }
     }
 }

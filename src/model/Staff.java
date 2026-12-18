@@ -7,6 +7,6 @@ public class Staff extends Participant {
 
     @Override
     public ParticipantRole getRole() {
-        throw new UnsupportedOperationException("TODO");
+       return ParticipantRole.STAFF;
     }
 }

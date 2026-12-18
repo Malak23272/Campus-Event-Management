@@ -7,14 +7,16 @@ public class Registration {
     private LocalDateTime registeredAt;
 
     public Registration(Participant p) {
-        throw new UnsupportedOperationException("TODO");
+        this.participant = p;
+        this.registeredAt = LocalDateTime.now();
+        
     }
 
     public Participant getParticipant() {
-        throw new UnsupportedOperationException("TODO");
+        return participant;
     }
 
     public LocalDateTime getRegisteredAt() {
-        throw new UnsupportedOperationException("TODO");
+        return registeredAt;
     }
 }

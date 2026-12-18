@@ -8,21 +8,21 @@ import model.Registration;
 public class StaffOnlyPolicy implements RegistrationPolicy {
     @Override
     public boolean canRegister(Participant p, CampusEvent e) {
-        throw new UnsupportedOperationException("TODO");
+        return p.getRole() == model.ParticipantRole.STAFF;
     }
 
     @Override
     public boolean allowsWaitlist() {
-        throw new UnsupportedOperationException("TODO");
+        return false;
     }
 
     @Override
     public Registration selectNext(List<Registration> waitlist) {
-        throw new UnsupportedOperationException("TODO");
+        return null;
     }
 
     @Override
     public String getName() {
-        throw new UnsupportedOperationException("TODO");
+        return "Staff Only Policy";
     }
 }
