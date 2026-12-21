@@ -1,20 +1,33 @@
 package observer;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class AuditLogger implements EventObserver {
-    private List<String> entries;
+    private final List<String> entries;
+
+    public AuditLogger(){
+        entries = new ArrayList<>();
+    }
 
     @Override
     public void update(EventNotification n) {
-        throw new UnsupportedOperationException("TODO");
+        entries.add("Event " + n.getEventId() + ": "
+                + n.getTimestamp() + " " + n.getType()
+                + " - " + n.getMessage());
     }
 
     public List<String> getEntries() {
-        throw new UnsupportedOperationException("TODO");
+        return new ArrayList<>(entries); //return new copy not reference to our logs
     }
 
     public List<String> getEntriesForEvent(int eventId) {
-        throw new UnsupportedOperationException("TODO");
+        List<String> copy = new ArrayList<>();
+        for(String e : entries){
+            if(e.startsWith("Event " + eventId + ": ")){
+                copy.add(e);
+            }
+        }
+        return copy;
     }
 }
