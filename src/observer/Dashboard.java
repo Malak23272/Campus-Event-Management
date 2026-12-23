@@ -11,8 +11,10 @@ public class Dashboard implements EventObserver {
 
     @Override
     public void update(EventNotification n) {
-        String person = (n.getParticipantId() == null)? " no one " : " participant " + n.getParticipantId();
+        String person = (n.getParticipantId() == null) ? " no one" : " participant " + n.getParticipantId();
         view.showMessage("Dashboard: " + n.getType() + " event " + n.getEventId() + person +
                 " seats left " + n.getSeatsLeft() + " " + n.getMessage() + " " + n.getTimestamp());
     }
 }
+
+

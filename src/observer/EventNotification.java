@@ -1,9 +1,8 @@
 package observer;
 
 import java.time.LocalDateTime;
-import java.time.chrono.ChronoLocalDate;
 
-public class EventNotification {
+public final class EventNotification {
     private final NotificationType type;
     private final int eventId;
     private final Integer participantId;

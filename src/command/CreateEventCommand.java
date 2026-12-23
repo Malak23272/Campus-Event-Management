@@ -13,7 +13,6 @@ public class CreateEventCommand implements Command {
     private int capacity;
     private RegistrationPolicy policy;
     private int createdEventId;
-    private boolean executed;
 
     public CreateEventCommand(EventManagementFacade r, String title, LocalDate date,
                               int cap, RegistrationPolicy policy) {
@@ -22,29 +21,28 @@ public class CreateEventCommand implements Command {
         this.date = date;
         this.capacity = cap;
         this.policy = policy;
-        this.executed = false;
+        this.createdEventId = -1;
     }
 
     @Override
     public void execute() {
         CampusEvent event = receiver.createEvent(title, date, capacity, policy);
         this.createdEventId = event.getId();
-        this.executed = true;
     }
 
     @Override
     public void undo() {
-        if (!executed) {
+        if (createdEventId < 0) {
             throw new IllegalStateException("Cannot undo CreateEventCommand before execution.");
         }
         receiver.removeEvent(createdEventId);
-        this.executed = false;
+        this.createdEventId = -1;
     }
 
     @Override
     public String description() {
         String policyName = (policy != null) ? policy.getName() : "none";
-        String idSuffix = executed ? " [ID: " + createdEventId + "]" : "";
+        String idSuffix = (createdEventId >= 0) ? " [ID: " + createdEventId + "]" : "";
         return "Create event '" + title + "' on " + date + " (capacity: " + capacity + ", policy: " + policyName + ")" + idSuffix;
     }
 }

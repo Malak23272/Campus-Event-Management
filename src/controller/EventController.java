@@ -124,7 +124,7 @@ public class EventController {
         int eventId = view.promptInt("Event ID");
         Command cmd = new RegisterCommand(facade, participantId, eventId);
         invoker.execute(cmd);
-        view.showMessage("Registration completed.");
+        view.showMessage("Registration request processed.");
     }
 
     private void handleCancelRegistration() {

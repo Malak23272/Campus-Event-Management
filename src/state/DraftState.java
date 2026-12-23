@@ -3,12 +3,14 @@ package state;
 import exception.InvalidStateTransitionException;
 import model.CampusEvent;
 import model.Participant;
+import observer.NotificationType;
 import policy.RegistrationPolicy;
 
 public class DraftState implements EventState {
     @Override
     public void open(CampusEvent e) {
         e.setState(new OpenState());
+        e.publish(NotificationType.STATUS_CHANGED, null, "Event is now OPEN.");
     }
 
     @Override
@@ -28,11 +30,13 @@ public class DraftState implements EventState {
     @Override
     public void cancel(CampusEvent e) {
         e.setState(new CancelledState());
+        e.publish(NotificationType.STATUS_CHANGED, null, "Event is now CANCELLED.");
     }
 
     @Override
     public void changePolicy(CampusEvent e, RegistrationPolicy p) {
         e.applyPolicy(p);
+        e.publish(NotificationType.POLICY_CHANGED, null, "Policy changed to " + p.getName() + ".");
     }
 
     @Override

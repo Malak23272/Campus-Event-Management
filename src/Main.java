@@ -9,8 +9,23 @@ import repository.EventRepository;
 import repository.ParticipantRepository;
 import view.ConsoleView;
 
-public class Main {
-    public static void main(String[] args) {
-        throw new UnsupportedOperationException("TODO: wire dependencies and start EventController");
+    void main() {
+        ConsoleView view = new ConsoleView();
+        EventPublisher eventPublisher = new EventPublisher();
+        ParticipantRepository participantRepository = new ParticipantRepository();
+        EventRepository eventRepository = new EventRepository();
+        AuditLogger auditLogger = new AuditLogger();
+        EventManagementFacade facade = new EventManagementFacade(eventRepository, participantRepository, eventPublisher, auditLogger);
+        ParticipantNotifier notifier = new ParticipantNotifier(participantRepository);
+        Dashboard dashboard = new Dashboard(view);
+        CommandInvoker invoker = new CommandInvoker();
+        EventController controller = new EventController(facade, invoker, view);
+
+
+        eventPublisher.subscribe(auditLogger);
+        eventPublisher.subscribe(notifier);
+        eventPublisher.subscribe(dashboard);
+
+        controller.start();
     }
-}
+

@@ -28,8 +28,9 @@ public class CampusEvent {
         this.id = id;
         this.title = title;
         this.date = date;
-        this.capacity = capacity;
+        this.capacity = cap;
         this.policy = policy;
+        this.publisher = pub;
         this.state = new DraftState();
         this.registrations = new ArrayList<>();
         this.waitlist = new ArrayList<>();
@@ -106,11 +107,11 @@ public class CampusEvent {
     }
 
     public void setState(EventState s) {
-        this.state = state;
+        this.state = s;
     }
 
     public void applyPolicy(RegistrationPolicy p) {
-        this.policy = policy;
+        this.policy = p;
     }
 
     public void addRegistration(Participant p) {

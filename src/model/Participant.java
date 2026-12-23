@@ -1,6 +1,7 @@
 package model;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public abstract class Participant {
@@ -29,7 +30,7 @@ public abstract class Participant {
     }
 
     public List<String> getNotifications() {
-        return notifications;
+        return Collections.unmodifiableList(notifications);
     }
 
 }

@@ -14,6 +14,7 @@ public class ParticipantNotifier implements EventObserver {
 
     @Override
     public void update(EventNotification n) {
+        if (n.getParticipantId() == null) return;
         Optional<Participant> p = participantRepo.findById(n.getParticipantId());
         p.ifPresent(participant -> participant.addNotification("Event " + n.getEventId() + ": " + n.getMessage()
                 + " seats left: " + n.getSeatsLeft()));

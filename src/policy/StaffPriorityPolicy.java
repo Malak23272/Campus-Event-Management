@@ -9,7 +9,7 @@ import model.Registration;
 public class StaffPriorityPolicy implements RegistrationPolicy {
     @Override
     public boolean canRegister(Participant p, CampusEvent e) {
-        return p.getRole() == model.ParticipantRole.STAFF;
+        return true; // everyone is eligible; staff get priority in selectNext
     }
 
     @Override
@@ -33,6 +33,6 @@ public class StaffPriorityPolicy implements RegistrationPolicy {
     }
     @Override
     public String getName() {
-        return "StaffPriorityPolicy";
+        return "Staff Priority Policy";
     }
 }

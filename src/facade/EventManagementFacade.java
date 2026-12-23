@@ -1,23 +1,22 @@
 package facade;
 
-import java.time.LocalDate;
-import java.util.List;
-import model.CampusEvent;
-import model.Participant;
-import model.ParticipantRole;
-import observer.AuditLogger;
-import observer.EventPublisher;
-import policy.RegistrationPolicy;
-import repository.EventRepository;
-import repository.ParticipantRepository;
-import exception.*;
-import observer.*;
-import model.Staff;
-import model.Student;
-
+import exception.EntityNotFoundException;
+import exception.RegistrationException;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Objects;
+import model.CampusEvent;
+import model.Participant;
+import model.ParticipantRole;
+import model.Staff;
+import model.Student;
+import observer.AuditLogger;
+import observer.EventNotification;
+import observer.EventPublisher;
+import observer.NotificationType;
+import policy.RegistrationPolicy;
+import repository.EventRepository;
+import repository.ParticipantRepository;
 
 /**
  * Facade pattern & Command Receiver: provides a single, cohesive entry point over
@@ -116,7 +115,7 @@ public class EventManagementFacade {
 
     /**
      * Swaps the registration policy of an event at runtime (delegated to current EventState)
-     * and returns the previous policy so {@link campusevents.command.ChangePolicyCommand} can undo.
+     * and returns the previous policy so {@link command.ChangePolicyCommand} can undo.
      */
     public RegistrationPolicy changePolicy(int eventId, RegistrationPolicy newPolicy) {
         if (newPolicy == null) {
@@ -149,8 +148,11 @@ public class EventManagementFacade {
     }
 
     public List<String> getAuditLog(int eventId) {
-        findEventOrThrow(eventId);
-        return auditLogger.getEntriesForEvent(eventId);
+        List<String> entries = auditLogger.getEntriesForEvent(eventId);
+        if (entries.isEmpty()) {
+            findEventOrThrow(eventId);
+        }
+        return entries;
     }
 
     public List<String> getParticipantNotifications(int participantId) {
