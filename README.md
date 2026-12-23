@@ -3,7 +3,7 @@
 A console-based Campus Event Management system built in Java demonstrating software design patterns for **CSE336s: Software Design Patterns (Fall 2026)**.
 
 ## Team Information
-- **Team ID:** `<Insert Team ID>`
+
 - **Members:**
   | Name | Student ID |
   | --- | --- |
